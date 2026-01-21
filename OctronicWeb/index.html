@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma Octronic</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="auth-container">
+        <div class="auth-card">
+            <h1>Plataforma Octronic</h1>
+            <form id="login-form">
+                <input type="email" id="email" placeholder="Email" required>
+                <input type="password" id="password" placeholder="Contraseña" required>
+                <button type="submit">Iniciar Sesión</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="app-container" style="display: none;">
+        <nav class="sidebar">
+            <div class="logo">
+                <h2>Octronic</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" data-section="announcements" class="nav-link active">Anuncios</a></li>
+                <li><a href="#" data-section="tasks" class="nav-link">Tareas</a></li>
+                <li><a href="#" data-section="chat" class="nav-link">Chat</a></li>
+                <li><a href="#" data-section="admin" class="nav-link" id="nav-admin" style="display: none;">Administración</a></li>
+                <li><a href="#" data-section="profile" class="nav-link">Perfil</a></li>
+            </ul>
+            <button id="logout-btn" class="logout-btn">Cerrar Sesión</button>
+        </nav>
+
+        <main class="main-content">
+            <!-- Sección Anuncios -->
+            <section id="announcements-section" class="content-section active">
+                <div class="section-header">
+                    <h2>Anuncios</h2>
+                    <button id="btn-new-announcement" class="btn-primary" style="display: none;">Nuevo Anuncio</button>
+                </div>
+                <div id="announcements-list" class="announcements-list"></div>
+            </section>
+
+            <!-- Sección Tareas -->
+            <section id="tasks-section" class="content-section">
+                <div class="section-header">
+                    <h2>Tareas</h2>
+                    <button id="btn-new-task" class="btn-primary" style="display: none;">Nueva Tarea</button>
+                </div>
+                <div id="tasks-list" class="tasks-list"></div>
+            </section>
+
+            <!-- Sección Chat -->
+            <section id="chat-section" class="content-section">
+                <div class="chat-container">
+                    <div class="chat-sidebar">
+                        <h3>Conversaciones</h3>
+                        <div id="chat-list"></div>
+                    </div>
+                    <div class="chat-main">
+                        <div id="chat-empty" class="empty-state">
+                            <p>Selecciona una conversación</p>
+                        </div>
+                        <div id="chat-active" style="display: none;">
+                            <div class="chat-header">
+                                <h3 id="chat-title">Chat</h3>
+                            </div>
+                            <div id="messages-container" class="messages-container"></div>
+                            <form id="message-form" class="message-form">
+                                <input type="text" id="message-input" placeholder="Escribe un mensaje..." required>
+                                <button type="submit">Enviar</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección Administración -->
+            <section id="admin-section" class="content-section">
+                <div class="section-header">
+                    <h2>Administración</h2>
+                </div>
+                <div class="admin-container">
+                    <div class="admin-card">
+                        <h3>Crear Usuario</h3>
+                        <form id="create-user-form">
+                            <input type="email" id="user-email" placeholder="Email" required>
+                            <input type="password" id="user-password" placeholder="Contraseña (mínimo 6 caracteres)" required minlength="6">
+                            <input type="text" id="user-name" placeholder="Nombre" required>
+                            <select id="user-role" required>
+                                <option value="">Seleccionar rol</option>
+                                <option value="user">Usuario</option>
+                                <option value="admin">Administrador</option>
+                            </select>
+                            <button type="submit" class="btn-primary">Crear Usuario</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección Perfil -->
+            <section id="profile-section" class="content-section">
+                <div class="profile-container">
+                    <h2>Mi Perfil</h2>
+                    <div id="profile-info"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal para nuevo anuncio -->
+    <div id="announcement-modal" class="modal">
+        <div class="modal-content">
+            <h3 id="announcement-modal-title">Nuevo Anuncio</h3>
+            <form id="announcement-form">
+                <input type="text" id="announcement-title" placeholder="Título" required>
+                <textarea id="announcement-message" placeholder="Mensaje" rows="5" required></textarea>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="document.getElementById('announcement-modal').classList.remove('active')">Cancelar</button>
+                    <button type="submit" class="btn-primary">Publicar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para nueva tarea -->
+    <div id="task-modal" class="modal">
+        <div class="modal-content">
+            <h3 id="task-modal-title">Nueva Tarea</h3>
+            <form id="task-form">
+                <input type="text" id="task-title" placeholder="Título" required>
+                <textarea id="task-description" placeholder="Descripción" rows="3" required></textarea>
+                <select id="task-assigned-to" required>
+                    <option value="">Asignar a...</option>
+                </select>
+                <select id="task-priority">
+                    <option value="">Prioridad (opcional)</option>
+                    <option value="high">Alta</option>
+                    <option value="medium">Media</option>
+                    <option value="low">Baja</option>
+                </select>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="document.getElementById('task-modal').classList.remove('active')">Cancelar</button>
+                    <button type="submit" class="btn-primary">Crear</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
+    <!-- App Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/announcements.js"></script>
+    <script src="js/tasks.js"></script>
+    <script src="js/task-details.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

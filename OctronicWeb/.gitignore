@@ -1,0 +1,55 @@
+# Logs y archivos temporales
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependencias
+node_modules/
+bower_components/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs y editores
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# Firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log
+
+# Archivos de compilación
+dist/
+build/
+*.min.js
+*.min.css
+
+# Archivos de configuración local
+.env
+.env.local
+config.local.js
+
+# Archivos de caché
+.cache/
+.temp/
+
+# Archivos de backup
+*.bak
+*.backup
+*~.nib
+
+# Archivos de Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python

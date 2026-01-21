@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/colorWhite"
+    tools:context=".Chat">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/colorDark"
+        android:orientation="vertical">
+        <LinearLayout
+
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/colorDark"
+            >
+            <Button
+                android:id="@+id/btn_back_chat"
+                android:layout_gravity="center"
+                android:layout_width="50dp"
+                android:layout_height="40dp"
+                android:background="@drawable/ic_back"
+                />
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/img_perfil_chat"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginLeft="20dp"
+                android:layout_marginVertical="10dp"/>
+
+            <TextView
+                android:id="@+id/txt_usuario_chat"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="20dp"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-light"
+                android:gravity="center_vertical"
+                android:textSize="25dp">
+
+            </TextView>
+            <ImageButton
+                android:id="@+id/btn_info_chat"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/ic_info"
+                android:layout_gravity="center_vertical"
+                android:layout_marginHorizontal="10dp"/>
+
+        </LinearLayout>
+
+        <TextView
+
+            android:id="@+id/txt_mensaje_estandar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Enviar mensaje estandar"
+            android:layout_gravity="center"
+            android:textColor="#FF9800"
+            android:textSize="17dp"/>
+
+
+    </LinearLayout>
+
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvMensajes"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:hint="Escribe un mensaje..."
+
+            android:background="#fff">
+
+        </androidx.recyclerview.widget.RecyclerView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="90dp"
+            android:orientation="horizontal">
+
+            <EditText
+
+                android:id="@+id/edit_mensaje_chat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:background="@drawable/marco"
+                android:hint="Escribe un mensaje..."
+                android:textSize="20dp"
+                android:maxHeight="300dp"
+                android:padding="5dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginHorizontal="20dp"
+                android:layout_weight="1"
+                android:textColorHint="@color/colorTextFondo"
+                android:textColor="@color/colorDark" />
+
+            <Button
+                android:id="@+id/btn_enviar_chat"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginTop="15dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginRight="15dp"
+                android:background="@drawable/enviar" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>
